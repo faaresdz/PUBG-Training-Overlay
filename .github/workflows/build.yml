@@ -1,0 +1,27 @@
+
+name: Build Training Overlay (Windows x64)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure MSVC and build
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /std:c++17 /EHsc /O2 /DUNICODE /D_UNICODE main.cpp user32.lib gdi32.lib /link /SUBSYSTEM:WINDOWS /OUT:TrainingOverlay.exe
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PUBG-Training-Overlay-Windows-x64
+          path: TrainingOverlay.exe
+          if-no-files-found: error
