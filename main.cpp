@@ -1,5 +1,4 @@
-#define UNICODE
-#define _UNICODE
+
 #include <windows.h>
 #include <vector>
 
@@ -51,7 +50,11 @@ void DrawOverlay(HWND hwnd) {
     }
     SelectObject(mem, oldPen); DeleteObject(pen);
     SelectObject(mem, oldFont); DeleteObject(font);
-    POINT src{0,0}, dst{rc.left,rc.top}, size{w,h};
+    
+POINT src{0,0};
+POINT dst{rc.left,rc.top};
+SIZE size{w,h};
+
     BLENDFUNCTION blend{AC_SRC_OVER,0,255,0};
     UpdateLayeredWindow(hwnd,screen,&dst,&size,mem,&src,KEY_COLOR,&blend,ULW_COLORKEY);
     SelectObject(mem,old); DeleteObject(bmp); DeleteDC(mem); ReleaseDC(nullptr,screen);
